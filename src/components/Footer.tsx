@@ -3,13 +3,13 @@ import { Mail, Phone, MapPin, Instagram, Facebook, Youtube } from "lucide-react"
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-white py-16">
+    <footer className="text-white py-16" style={{ backgroundColor: 'hsl(210, 22%, 24%)', padding: '60px 40px 30px' }}>
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Company Info */}
           <div>
             <h3 className="text-2xl font-heading font-bold mb-4">VPROEKTE</h3>
-            <p className="text-white/70 mb-6 leading-relaxed">
+            <p className="mb-6 leading-relaxed" style={{ color: 'hsl(192, 15%, 94%)', opacity: 0.9 }}>
               Премиальная студия дизайна интерьеров. Создаем уникальные
               пространства с 2012 года.
             </p>

@@ -53,14 +53,14 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="py-20 bg-background">
+    <section className="py-20 bg-background" style={{ padding: '80px 40px' }}>
       <div className="container mx-auto px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+          <h2 className="font-heading font-bold text-primary mb-4" style={{ fontSize: '36px' }}>
             Наш процесс работы
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: '18px', color: 'hsl(200, 6%, 51%)' }}>
             Мы превращаем ваши идеи в реальность за 4 простых этапа
           </p>
         </div>

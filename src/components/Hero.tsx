@@ -4,13 +4,13 @@ import heroImage from "@/assets/hero-bg.jpg";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative flex items-center justify-center overflow-hidden" style={{ minHeight: '600px' }}>
       {/* Background Image with Overlay */}
       <div
         className="absolute inset-0 bg-cover bg-center z-0"
         style={{ backgroundImage: `url(${heroImage})` }}
       >
-        <div className="absolute inset-0 bg-primary/70" />
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(45, 62, 80, 0.6)' }} />
       </div>
 
       {/* Content */}
@@ -23,18 +23,18 @@ const Hero = () => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white mb-6 leading-tight">
+          <h1 className="font-heading font-bold text-white mb-5 leading-tight" style={{ fontSize: 'clamp(32px, 5vw, 48px)' }}>
             Студия дизайна интерьеров{" "}
             <span className="text-accent">VPROEKTE</span>
           </h1>
 
           {/* Subheading */}
-          <p className="text-xl md:text-2xl text-white/90 mb-4 font-medium">
+          <p className="text-white font-medium mb-4" style={{ fontSize: 'clamp(20px, 3vw, 28px)' }}>
             Реализуем ваш идеальный интерьер
           </p>
 
           {/* Description */}
-          <p className="text-lg text-white/80 mb-10 max-w-2xl mx-auto">
+          <p className="text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed" style={{ fontSize: 'clamp(16px, 2vw, 18px)' }}>
             Более 50 уникальных проектов в премиум и бизнес сегменте. 
             Индивидуальный подход и внимание к каждой детали
           </p>
@@ -62,26 +62,26 @@ const Hero = () => {
           {/* Stats */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">
+              <div className="font-heading font-bold text-accent mb-2" style={{ fontSize: '48px' }}>
                 50+
               </div>
-              <div className="text-white/80 text-sm uppercase tracking-wider">
+              <div className="text-white/90 text-sm uppercase tracking-wide">
                 Реализованных проектов
               </div>
             </div>
             <div className="text-center">
-              <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">
+              <div className="font-heading font-bold text-accent mb-2" style={{ fontSize: '48px' }}>
                 12
               </div>
-              <div className="text-white/80 text-sm uppercase tracking-wider">
+              <div className="text-white/90 text-sm uppercase tracking-wide">
                 Лет опыта
               </div>
             </div>
             <div className="text-center">
-              <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">
+              <div className="font-heading font-bold text-accent mb-2" style={{ fontSize: '48px' }}>
                 100%
               </div>
-              <div className="text-white/80 text-sm uppercase tracking-wider">
+              <div className="text-white/90 text-sm uppercase tracking-wide">
                 Довольных клиентов
               </div>
             </div>

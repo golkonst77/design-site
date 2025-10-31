@@ -82,26 +82,31 @@ const Portfolio = () => {
       : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="py-20 bg-muted/30">
+    <section className="py-20 bg-background" style={{ padding: '80px 40px' }}>
       <div className="container mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">
+        <div className="text-center mb-16">
+          <h2 className="font-heading font-bold text-primary mb-4" style={{ fontSize: '36px' }}>
             Наши работы
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl mx-auto" style={{ fontSize: '18px' }}>
             Каждый проект уникален и отражает индивидуальность наших клиентов
           </p>
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
           {filters.map((filter) => (
             <Button
               key={filter.id}
               variant={activeFilter === filter.id ? "default" : "outline"}
               onClick={() => setActiveFilter(filter.id)}
-              className="transition-smooth"
+              className="transition-smooth font-medium"
+              style={{ 
+                padding: '10px 20px',
+                borderRadius: '4px',
+                borderWidth: '2px'
+              }}
             >
               {filter.label}
             </Button>
@@ -109,7 +114,7 @@ const Portfolio = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" style={{ gap: '30px' }}>
           {filteredProjects.map((project) => (
             <Card
               key={project.id}

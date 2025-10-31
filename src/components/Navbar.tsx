@@ -30,13 +30,14 @@ const Navbar = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-smooth ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md shadow-sm border-b border-border"
+          ? "bg-background shadow-[0_2px_10px_rgba(0,0,0,0.1)] border-b border-border"
           : "bg-transparent"
       }`}
+      style={{ height: isScrolled ? '80px' : '80px' }}
     >
-      <nav className="container mx-auto px-4 h-20 flex items-center justify-between">
+      <nav className="container mx-auto px-4 h-full flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="text-2xl font-heading font-bold transition-smooth hover:opacity-80">
+        <Link to="/" className="text-2xl font-heading font-bold transition-smooth hover:opacity-80" style={{ height: '40px', display: 'flex', alignItems: 'center' }}>
           <span className={isScrolled ? "text-primary" : "text-white"}>VPROEKTE</span>
         </Link>
 
