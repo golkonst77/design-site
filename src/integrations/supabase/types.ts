@@ -14,7 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      quiz_submissions: {
+        Row: {
+          consent_given: boolean
+          created_at: string
+          design_character: string
+          email: string
+          estimated_budget_max: number
+          estimated_budget_min: number
+          id: string
+          name: string
+          object_type: string
+          phone: string
+          preferred_style: string
+          priorities: Json
+          project_area: number
+          project_description: string | null
+          recommended_package: string
+        }
+        Insert: {
+          consent_given?: boolean
+          created_at?: string
+          design_character: string
+          email: string
+          estimated_budget_max: number
+          estimated_budget_min: number
+          id?: string
+          name: string
+          object_type: string
+          phone: string
+          preferred_style: string
+          priorities?: Json
+          project_area: number
+          project_description?: string | null
+          recommended_package: string
+        }
+        Update: {
+          consent_given?: boolean
+          created_at?: string
+          design_character?: string
+          email?: string
+          estimated_budget_max?: number
+          estimated_budget_min?: number
+          id?: string
+          name?: string
+          object_type?: string
+          phone?: string
+          preferred_style?: string
+          priorities?: Json
+          project_area?: number
+          project_description?: string | null
+          recommended_package?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
