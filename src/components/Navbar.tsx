@@ -22,6 +22,7 @@ const Navbar = () => {
     { to: "/services", label: "Услуги" },
     { to: "/about", label: "О нас" },
     { to: "/contact", label: "Контакты" },
+    { to: "/quiz", label: "Квиз" },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -67,12 +68,14 @@ const Navbar = () => {
 
         {/* CTA Button */}
         <div className="hidden md:block">
-          <Button
-            variant={isScrolled ? "default" : "secondary"}
-            className="font-medium"
-          >
-            Получить презентацию
-          </Button>
+          <Link to="/quiz">
+            <Button
+              variant={isScrolled ? "default" : "secondary"}
+              className="font-medium"
+            >
+              Пройти квиз
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Menu Button */}
@@ -106,9 +109,11 @@ const Navbar = () => {
                 {link.label}
               </Link>
             ))}
-            <Button className="w-full mt-2">
-              Получить презентацию
-            </Button>
+            <Link to="/quiz" className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button className="w-full mt-2">
+                Пройти квиз
+              </Button>
+            </Link>
           </div>
         </div>
       )}
