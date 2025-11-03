@@ -12,6 +12,7 @@ import { Progress } from "@/components/ui/progress";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import heroImage from "@/assets/hero-bg.jpg";
 
 interface QuizData {
   preferredStyle: string;
@@ -189,226 +190,276 @@ const QuizPage = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <main className="flex-1 container mx-auto px-4 py-12">
-        <div className="max-w-2xl mx-auto">
-          <div className="mb-8">
-            <h1 className="text-4xl font-bold mb-2">Дизайн-квиз</h1>
-            <p className="text-muted-foreground">
+      {/* Hero Background Section */}
+      <div className="relative bg-cover bg-center" style={{ 
+        backgroundImage: `url(${heroImage})`,
+        minHeight: '200px'
+      }}>
+        <div className="absolute inset-0 bg-primary/60" />
+        <div className="container relative z-10 px-4 py-12">
+          <div className="max-w-2xl mx-auto text-center">
+            <h1 className="font-heading text-4xl md:text-5xl font-bold text-white mb-3">
+              Дизайн-квиз
+            </h1>
+            <p className="text-white/90 text-lg">
               Ответьте на несколько вопросов, и мы подберем оптимальное решение для вашего проекта
             </p>
           </div>
+        </div>
+      </div>
+      
+      <main className="flex-1 bg-muted py-12 md:py-16">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mx-auto">
 
-          <div className="mb-8">
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-sm text-muted-foreground">Шаг {currentStep} из {totalSteps}</span>
-              <span className="text-sm font-medium">{Math.round((currentStep / totalSteps) * 100)}%</span>
+            {/* Progress Bar */}
+            <div className="mb-8 bg-white p-6 rounded-xl shadow-elegant">
+              <div className="flex justify-between items-center mb-3">
+                <span className="text-sm font-medium text-foreground">Шаг {currentStep} из {totalSteps}</span>
+                <span className="text-lg font-bold font-heading text-accent">{Math.round((currentStep / totalSteps) * 100)}%</span>
+              </div>
+              <Progress value={(currentStep / totalSteps) * 100} className="h-2.5" />
             </div>
-            <Progress value={(currentStep / totalSteps) * 100} />
-          </div>
 
-          <div className="bg-card p-8 rounded-lg shadow-lg border">
-            {/* Step 1: Preferred Style */}
-            {currentStep === 1 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Какой стиль вам нравится?</h2>
-                <RadioGroup value={quizData.preferredStyle} onValueChange={(value) => updateQuizData("preferredStyle", value)}>
-                  {["Современный", "Классический", "Минимализм", "Лофт", "Скандинавский", "Эклектика"].map((style) => (
-                    <div key={style} className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-accent cursor-pointer">
-                      <RadioGroupItem value={style} id={style} />
-                      <Label htmlFor={style} className="cursor-pointer flex-1">{style}</Label>
+            {/* Question Card */}
+            <div className="bg-white p-8 md:p-10 rounded-xl shadow-elegant">
+              {/* Step 1: Preferred Style */}
+              {currentStep === 1 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-6">Какой стиль вам нравится?</h2>
+                  <RadioGroup value={quizData.preferredStyle} onValueChange={(value) => updateQuizData("preferredStyle", value)}>
+                    <div className="grid gap-3">
+                      {["Современный", "Классический", "Минимализм", "Лофт", "Скандинавский", "Эклектика"].map((style) => (
+                        <div key={style} className={`flex items-center space-x-4 p-5 border-2 rounded-xl transition-smooth cursor-pointer hover-lift ${
+                          quizData.preferredStyle === style ? 'border-accent bg-accent/5' : 'border-border bg-white hover:border-accent/50'
+                        }`}>
+                          <RadioGroupItem value={style} id={style} className="w-6 h-6" />
+                          <Label htmlFor={style} className="cursor-pointer flex-1 text-base font-medium">{style}</Label>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </RadioGroup>
-              </div>
-            )}
-
-            {/* Step 2: Object Type */}
-            {currentStep === 2 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Тип объекта</h2>
-                <RadioGroup value={quizData.objectType} onValueChange={(value) => updateQuizData("objectType", value)}>
-                  {["Квартира", "Дом", "Офис", "Ресторан/Кафе", "Магазин", "Другое"].map((type) => (
-                    <div key={type} className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-accent cursor-pointer">
-                      <RadioGroupItem value={type} id={type} />
-                      <Label htmlFor={type} className="cursor-pointer flex-1">{type}</Label>
-                    </div>
-                  ))}
-                </RadioGroup>
-              </div>
-            )}
-
-            {/* Step 3: Project Area */}
-            {currentStep === 3 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Площадь проекта (м²)</h2>
-                <div className="space-y-2">
-                  <Input
-                    type="number"
-                    placeholder="Введите площадь"
-                    value={quizData.projectArea || ""}
-                    onChange={(e) => updateQuizData("projectArea", parseInt(e.target.value) || 0)}
-                    className="text-lg"
-                    min="1"
-                  />
-                  <p className="text-sm text-muted-foreground">Укажите общую площадь помещения</p>
+                  </RadioGroup>
                 </div>
-              </div>
-            )}
-
-            {/* Step 4: Design Character */}
-            {currentStep === 4 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Характер дизайна</h2>
-                <RadioGroup value={quizData.designCharacter} onValueChange={(value) => updateQuizData("designCharacter", value)}>
-                  {["Уютный", "Стильный", "Функциональный", "Премиум", "Творческий"].map((character) => (
-                    <div key={character} className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-accent cursor-pointer">
-                      <RadioGroupItem value={character} id={character} />
-                      <Label htmlFor={character} className="cursor-pointer flex-1">{character}</Label>
-                    </div>
-                  ))}
-                </RadioGroup>
-              </div>
-            )}
-
-            {/* Step 5: Priorities */}
-            {currentStep === 5 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Что для вас важнее всего?</h2>
-                <p className="text-sm text-muted-foreground">Выберите несколько вариантов</p>
-                <div className="space-y-3">
-                  {["Дизайн", "Бюджет", "Скорость", "Качество материалов", "Функциональность", "Экологичность"].map((priority) => (
-                    <div key={priority} className="flex items-center space-x-3 p-4 border rounded-lg hover:bg-accent cursor-pointer"
-                         onClick={() => togglePriority(priority)}>
-                      <Checkbox
-                        id={priority}
-                        checked={quizData.priorities.includes(priority)}
-                        onCheckedChange={() => togglePriority(priority)}
-                      />
-                      <Label htmlFor={priority} className="cursor-pointer flex-1">{priority}</Label>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Step 6: Contact Info */}
-            {currentStep === 6 && (
-              <div className="space-y-6">
-                <h2 className="text-2xl font-semibold">Контактная информация</h2>
-                <div className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Имя *</Label>
-                    <Input
-                      id="name"
-                      placeholder="Ваше имя"
-                      value={quizData.name}
-                      onChange={(e) => updateQuizData("name", e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="your@email.com"
-                      value={quizData.email}
-                      onChange={(e) => updateQuizData("email", e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Телефон *</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder="+7 (999) 123-45-67"
-                      value={quizData.phone}
-                      onChange={(e) => updateQuizData("phone", e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="description">Описание проекта (опционально)</Label>
-                    <Textarea
-                      id="description"
-                      placeholder="Расскажите подробнее о вашем проекте..."
-                      value={quizData.projectDescription}
-                      onChange={(e) => updateQuizData("projectDescription", e.target.value)}
-                      rows={4}
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Step 7: Results */}
-            {currentStep === 7 && (
-              <div className="space-y-6">
-                <div className="text-center mb-6">
-                  <h2 className="text-3xl font-bold mb-2">Ваш результат</h2>
-                  <p className="text-muted-foreground">На основе ваших ответов мы подобрали оптимальное решение</p>
-                </div>
-
-                <div className="bg-primary/10 p-6 rounded-lg border-2 border-primary">
-                  <h3 className="text-xl font-semibold mb-2">Рекомендованный пакет</h3>
-                  <p className="text-3xl font-bold text-primary mb-4">{quizData.recommendedPackage}</p>
-                  <p className="text-lg">
-                    Примерный бюджет: <span className="font-semibold">
-                      {quizData.estimatedBudgetMin.toLocaleString()} - {quizData.estimatedBudgetMax.toLocaleString()} ₽
-                    </span>
-                  </p>
-                </div>
-
-                <div className="bg-accent p-6 rounded-lg">
-                  <h3 className="font-semibold mb-3">Детали вашего проекта:</h3>
-                  <ul className="space-y-2 text-sm">
-                    <li><span className="font-medium">Стиль:</span> {quizData.preferredStyle}</li>
-                    <li><span className="font-medium">Тип объекта:</span> {quizData.objectType}</li>
-                    <li><span className="font-medium">Площадь:</span> {quizData.projectArea} м²</li>
-                    <li><span className="font-medium">Характер:</span> {quizData.designCharacter}</li>
-                    <li><span className="font-medium">Приоритеты:</span> {quizData.priorities.join(", ")}</li>
-                  </ul>
-                </div>
-
-                <div className="flex items-start space-x-3 p-4 border rounded-lg">
-                  <Checkbox
-                    id="consent"
-                    checked={quizData.consentGiven}
-                    onCheckedChange={(checked) => updateQuizData("consentGiven", checked)}
-                  />
-                  <Label htmlFor="consent" className="text-sm cursor-pointer">
-                    Я даю согласие на обработку персональных данных и получение информации о проекте
-                  </Label>
-                </div>
-              </div>
-            )}
-
-            {/* Navigation Buttons */}
-            <div className="flex justify-between mt-8 pt-6 border-t">
-              <Button
-                variant="outline"
-                onClick={handlePrevious}
-                disabled={currentStep === 1 || isSubmitting}
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Назад
-              </Button>
-
-              {currentStep < totalSteps ? (
-                <Button onClick={handleNext} disabled={!canProceed()}>
-                  Далее
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              ) : (
-                <Button onClick={handleSubmit} disabled={!quizData.consentGiven || isSubmitting}>
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      Отправка...
-                    </>
-                  ) : (
-                    "Отправить заявку"
-                  )}
-                </Button>
               )}
+
+              {/* Step 2: Object Type */}
+              {currentStep === 2 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-6">Тип объекта</h2>
+                  <RadioGroup value={quizData.objectType} onValueChange={(value) => updateQuizData("objectType", value)}>
+                    <div className="grid gap-3">
+                      {["Квартира", "Дом", "Офис", "Ресторан/Кафе", "Магазин", "Другое"].map((type) => (
+                        <div key={type} className={`flex items-center space-x-4 p-5 border-2 rounded-xl transition-smooth cursor-pointer hover-lift ${
+                          quizData.objectType === type ? 'border-accent bg-accent/5' : 'border-border bg-white hover:border-accent/50'
+                        }`}>
+                          <RadioGroupItem value={type} id={type} className="w-6 h-6" />
+                          <Label htmlFor={type} className="cursor-pointer flex-1 text-base font-medium">{type}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </RadioGroup>
+                </div>
+              )}
+
+              {/* Step 3: Project Area */}
+              {currentStep === 3 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-6">Площадь проекта (м²)</h2>
+                  <div className="space-y-3">
+                    <Input
+                      type="number"
+                      placeholder="Введите площадь"
+                      value={quizData.projectArea || ""}
+                      onChange={(e) => updateQuizData("projectArea", parseInt(e.target.value) || 0)}
+                      className="text-lg h-14 px-5 border-2 rounded-xl focus:border-accent transition-smooth"
+                      min="1"
+                    />
+                    <p className="text-sm text-muted-foreground">Укажите общую площадь помещения</p>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 4: Design Character */}
+              {currentStep === 4 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-6">Характер дизайна</h2>
+                  <RadioGroup value={quizData.designCharacter} onValueChange={(value) => updateQuizData("designCharacter", value)}>
+                    <div className="grid gap-3">
+                      {["Уютный", "Стильный", "Функциональный", "Премиум", "Творческий"].map((character) => (
+                        <div key={character} className={`flex items-center space-x-4 p-5 border-2 rounded-xl transition-smooth cursor-pointer hover-lift ${
+                          quizData.designCharacter === character ? 'border-accent bg-accent/5' : 'border-border bg-white hover:border-accent/50'
+                        }`}>
+                          <RadioGroupItem value={character} id={character} className="w-6 h-6" />
+                          <Label htmlFor={character} className="cursor-pointer flex-1 text-base font-medium">{character}</Label>
+                        </div>
+                      ))}
+                    </div>
+                  </RadioGroup>
+                </div>
+              )}
+
+              {/* Step 5: Priorities */}
+              {currentStep === 5 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-3">Что для вас важнее всего?</h2>
+                  <p className="text-base text-muted-foreground mb-6">Выберите несколько вариантов</p>
+                  <div className="grid gap-3">
+                    {["Дизайн", "Бюджет", "Скорость", "Качество материалов", "Функциональность", "Экологичность"].map((priority) => (
+                      <div key={priority} className={`flex items-center space-x-4 p-5 border-2 rounded-xl transition-smooth cursor-pointer hover-lift ${
+                        quizData.priorities.includes(priority) ? 'border-accent bg-accent/5' : 'border-border bg-white hover:border-accent/50'
+                      }`}
+                           onClick={() => togglePriority(priority)}>
+                        <Checkbox
+                          id={priority}
+                          checked={quizData.priorities.includes(priority)}
+                          onCheckedChange={() => togglePriority(priority)}
+                          className="w-6 h-6"
+                        />
+                        <Label htmlFor={priority} className="cursor-pointer flex-1 text-base font-medium">{priority}</Label>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Step 6: Contact Info */}
+              {currentStep === 6 && (
+                <div className="space-y-6">
+                  <h2 className="font-heading text-3xl font-bold text-foreground mb-6">Контактная информация</h2>
+                  <div className="space-y-5">
+                    <div className="space-y-2">
+                      <Label htmlFor="name" className="text-base font-medium">Имя *</Label>
+                      <Input
+                        id="name"
+                        placeholder="Ваше имя"
+                        value={quizData.name}
+                        onChange={(e) => updateQuizData("name", e.target.value)}
+                        className="h-12 px-4 border-2 rounded-xl focus:border-accent transition-smooth"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="text-base font-medium">Email *</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        placeholder="your@email.com"
+                        value={quizData.email}
+                        onChange={(e) => updateQuizData("email", e.target.value)}
+                        className="h-12 px-4 border-2 rounded-xl focus:border-accent transition-smooth"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="phone" className="text-base font-medium">Телефон *</Label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        placeholder="+7 (999) 123-45-67"
+                        value={quizData.phone}
+                        onChange={(e) => updateQuizData("phone", e.target.value)}
+                        className="h-12 px-4 border-2 rounded-xl focus:border-accent transition-smooth"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="description" className="text-base font-medium">Описание проекта (опционально)</Label>
+                      <Textarea
+                        id="description"
+                        placeholder="Расскажите подробнее о вашем проекте..."
+                        value={quizData.projectDescription}
+                        onChange={(e) => updateQuizData("projectDescription", e.target.value)}
+                        rows={4}
+                        className="px-4 py-3 border-2 rounded-xl focus:border-accent transition-smooth resize-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 7: Results */}
+              {currentStep === 7 && (
+                <div className="space-y-8">
+                  <div className="text-center mb-8">
+                    <h2 className="font-heading text-4xl font-bold text-foreground mb-3">Ваш результат</h2>
+                    <p className="text-muted-foreground text-lg">На основе ваших ответов мы подобрали оптимальное решение</p>
+                  </div>
+
+                  <div className="gradient-accent p-8 rounded-xl text-white shadow-hover">
+                    <h3 className="text-xl font-semibold mb-3">Рекомендованный пакет</h3>
+                    <p className="text-4xl font-heading font-bold mb-5">{quizData.recommendedPackage}</p>
+                    <p className="text-lg">
+                      Примерный бюджет: <span className="font-bold font-heading text-xl">
+                        {quizData.estimatedBudgetMin.toLocaleString()} - {quizData.estimatedBudgetMax.toLocaleString()} ₽
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="bg-muted p-6 rounded-xl border-2 border-border">
+                    <h3 className="font-heading text-xl font-bold mb-4">Детали вашего проекта:</h3>
+                    <ul className="space-y-3 text-base">
+                      <li className="flex"><span className="font-semibold w-32">Стиль:</span> <span className="text-muted-foreground">{quizData.preferredStyle}</span></li>
+                      <li className="flex"><span className="font-semibold w-32">Тип объекта:</span> <span className="text-muted-foreground">{quizData.objectType}</span></li>
+                      <li className="flex"><span className="font-semibold w-32">Площадь:</span> <span className="text-muted-foreground">{quizData.projectArea} м²</span></li>
+                      <li className="flex"><span className="font-semibold w-32">Характер:</span> <span className="text-muted-foreground">{quizData.designCharacter}</span></li>
+                      <li className="flex"><span className="font-semibold w-32">Приоритеты:</span> <span className="text-muted-foreground">{quizData.priorities.join(", ")}</span></li>
+                    </ul>
+                  </div>
+
+                  <div className="flex items-start space-x-4 p-5 border-2 border-border rounded-xl bg-white hover-lift transition-smooth">
+                    <Checkbox
+                      id="consent"
+                      checked={quizData.consentGiven}
+                      onCheckedChange={(checked) => updateQuizData("consentGiven", checked)}
+                      className="w-6 h-6 mt-1"
+                    />
+                    <Label htmlFor="consent" className="text-base cursor-pointer leading-relaxed">
+                      Я даю согласие на обработку персональных данных и получение информации о проекте
+                    </Label>
+                  </div>
+                </div>
+              )}
+
+              {/* Navigation Buttons */}
+              <div className="flex flex-col sm:flex-row justify-between gap-4 mt-10 pt-8 border-t-2 border-border">
+                <Button
+                  variant="outline"
+                  onClick={handlePrevious}
+                  disabled={currentStep === 1 || isSubmitting}
+                  size="lg"
+                  className="h-12 px-8 text-base border-2 hover:border-accent hover:bg-accent/5 transition-smooth"
+                >
+                  <ArrowLeft className="mr-2 h-5 w-5" />
+                  Назад
+                </Button>
+
+                {currentStep < totalSteps ? (
+                  <Button 
+                    onClick={handleNext} 
+                    disabled={!canProceed()}
+                    size="lg"
+                    variant="secondary"
+                    className="h-12 px-8 text-base font-semibold shadow-hover"
+                  >
+                    Далее
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                ) : (
+                  <Button 
+                    onClick={handleSubmit} 
+                    disabled={!quizData.consentGiven || isSubmitting}
+                    size="lg"
+                    variant="secondary"
+                    className="h-12 px-8 text-base font-semibold shadow-hover"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                        Отправка...
+                      </>
+                    ) : (
+                      "Отправить заявку"
+                    )}
+                  </Button>
+                )}
+              </div>
             </div>
           </div>
         </div>
