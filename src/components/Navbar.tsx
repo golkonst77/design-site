@@ -8,6 +8,12 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
 
+  // Определяем, находимся ли мы на главной странице
+  const isHomePage = location.pathname === "/";
+  
+  // Для не-главных страниц всегда показываем темное меню
+  const shouldShowDarkNav = !isHomePage || isScrolled;
+
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -30,16 +36,16 @@ const Navbar = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-smooth ${
-        isScrolled
+        shouldShowDarkNav
           ? "bg-background shadow-[0_2px_10px_rgba(0,0,0,0.1)] border-b border-border"
           : "bg-transparent"
       }`}
-      style={{ height: isScrolled ? '80px' : '80px' }}
+      style={{ height: '80px' }}
     >
       <nav className="container mx-auto px-4 h-full flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="text-2xl font-heading font-bold transition-smooth hover:opacity-80" style={{ height: '40px', display: 'flex', alignItems: 'center' }}>
-          <span className={isScrolled ? "text-primary" : "text-white"}>VPROEKTE</span>
+          <span className={shouldShowDarkNav ? "text-primary" : "text-white"}>VPROEKTE</span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -50,10 +56,10 @@ const Navbar = () => {
               to={link.to}
               className={`text-sm font-medium transition-smooth relative ${
                 isActive(link.to)
-                  ? isScrolled
+                  ? shouldShowDarkNav
                     ? "text-primary"
                     : "text-white"
-                  : isScrolled
+                  : shouldShowDarkNav
                   ? "text-muted-foreground hover:text-primary"
                   : "text-white/80 hover:text-white"
               }`}
@@ -70,7 +76,7 @@ const Navbar = () => {
         <div className="hidden md:block">
           <Link to="/quiz">
             <Button
-              variant={isScrolled ? "default" : "secondary"}
+              variant={shouldShowDarkNav ? "default" : "secondary"}
               className="font-medium"
             >
               Пройти квиз
@@ -84,9 +90,9 @@ const Navbar = () => {
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
           {isMobileMenuOpen ? (
-            <X className={isScrolled ? "text-primary" : "text-white"} />
+            <X className={shouldShowDarkNav ? "text-primary" : "text-white"} />
           ) : (
-            <Menu className={isScrolled ? "text-primary" : "text-white"} />
+            <Menu className={shouldShowDarkNav ? "text-primary" : "text-white"} />
           )}
         </button>
       </nav>

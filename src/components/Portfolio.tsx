@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { ArrowRight } from "lucide-react";
 import portfolio1 from "@/assets/portfolio-1.jpg";
 import portfolio2 from "@/assets/portfolio-2.jpg";
@@ -82,10 +81,10 @@ const Portfolio = () => {
       : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <section className="py-20 bg-background" style={{ padding: '80px 40px' }}>
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center mb-16">
+    <section className="bg-background">
+      {/* Section Header */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center mb-12">
           <h2 className="font-heading font-bold text-primary mb-4" style={{ fontSize: '36px' }}>
             Наши работы
           </h2>
@@ -95,7 +94,7 @@ const Portfolio = () => {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
+        <div className="flex flex-wrap justify-center gap-4 mb-8">
           {filters.map((filter) => (
             <Button
               key={filter.id}
@@ -112,45 +111,42 @@ const Portfolio = () => {
             </Button>
           ))}
         </div>
+      </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12" style={{ gap: '30px' }}>
-          {filteredProjects.map((project) => (
-            <Card
-              key={project.id}
-              className="group overflow-hidden border-0 shadow-elegant hover:shadow-hover transition-smooth cursor-pointer"
-            >
-              <div className="relative overflow-hidden aspect-[4/3]">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-smooth group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-smooth">
-                  <h3 className="text-xl font-heading font-bold mb-2">
-                    {project.title}
-                  </h3>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm">{project.style}</span>
-                    <span className="text-sm">{project.area}</span>
-                  </div>
-                </div>
+      {/* Projects Grid - Full Width */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0">
+        {filteredProjects.map((project) => (
+          <div
+            key={project.id}
+            className="group relative overflow-hidden cursor-pointer"
+            style={{ aspectRatio: '4/3' }}
+          >
+            {/* Image */}
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover transition-smooth group-hover:scale-110"
+            />
+            
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent opacity-0 group-hover:opacity-100 transition-smooth" />
+            
+            {/* Content */}
+            <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-smooth">
+              <h3 className="text-xl font-heading font-bold mb-2">
+                {project.title}
+              </h3>
+              <div className="flex items-center justify-between">
+                <span className="text-sm">{project.style}</span>
+                <span className="text-sm font-medium">{project.area}</span>
               </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-heading font-bold text-primary mb-2">
-                  {project.title}
-                </h3>
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span className="text-sm">{project.style}</span>
-                  <span className="text-sm font-medium">{project.area}</span>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+            </div>
+          </div>
+        ))}
+      </div>
 
-        {/* View All Button */}
+      {/* View All Button */}
+      <div className="container mx-auto px-4 py-16">
         <div className="text-center">
           <Button size="lg" variant="outline" className="group">
             Смотреть все проекты
